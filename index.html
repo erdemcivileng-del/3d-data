@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Data Visualizer — Three.js İstatistik Animasyonu</title>
+  <meta name="description" content="Three.js ile 3D istatistik animasyonları — GDP, futbolcular, gökdelenler ve daha fazlası" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.175.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.175.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <!-- HATA DEDEKTÖRÜ (Global Error Handler) -->
+  <script>
+    function showErrorOnScreen(msg, url, lineNo, columnNo, error) {
+      const overlay = document.getElementById('loading-overlay');
+      const textEl = document.querySelector('.loading-text');
+      if (overlay && textEl) {
+        overlay.style.display = 'flex';
+        overlay.classList.remove('hidden');
+        textEl.innerHTML = `<span style="color: #ff5555; font-weight: bold;">HATA OLUŞTU:</span><br/>${msg}<br/><span style="font-size: 12px; color: #aaa;">${url}:${lineNo}</span>`;
+      }
+      return false;
+    }
+    window.onerror = showErrorOnScreen;
+    window.onunhandledrejection = function(event) {
+      showErrorOnScreen("Promise Hatası: " + (event.reason ? event.reason.message || event.reason : "Bilinmiyor"), "", 0, 0, event.reason);
+    };
+  </script>
+</head>
+<body>
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Sahne yükleniyor…</div>
+  </div>
+
+  <!-- 3D Canvas -->
+  <canvas id="scene-canvas"></canvas>
+
+  <!-- Control Panel -->
+  <div class="control-panel">
+    
+    <!-- Görselleştirme Modu Seçici -->
+    <div class="glass-card">
+      <h3>Gösterim Tipi</h3>
+      <select id="config-select" class="config-select">
+        <option value="pillar">📊 Sütun Modu (Standart)</option>
+        <option value="3d-model">🏢 3D Model Yükleme Modu</option>
+      </select>
+    </div>
+
+    <!-- Süre Ayarı -->
+    <div class="glass-card">
+      <h3>Sütun Başına Süre</h3>
+      <select id="speed-select" class="config-select">
+        <option value="2">2 saniye</option>
+        <option value="3" selected>3 saniye</option>
+        <option value="4">4 saniye</option>
+        <option value="5">5 saniye</option>
+      </select>
+      <div class="info-display" style="margin-top: 8px;">
+        Toplam: <span class="value" id="total-duration-text">—</span>
+      </div>
+    </div>
+
+    <!-- Playback -->
+    <div class="glass-card">
+      <h3>Kontroller</h3>
+      <div class="playback-controls">
+        <button id="btn-play" class="btn">
+          <span class="btn-icon">▶</span>
+          <span class="btn-text">Başlat</span>
+        </button>
+        <button id="btn-reset" class="btn">
+          <span class="btn-icon">↺</span>
+          <span class="btn-text">Sıfırla</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Kısayollar -->
+    <div class="glass-card">
+      <h3>Kısayollar</h3>
+      <div class="info-display">
+        <span class="value">Space</span> — Başlat / Durdur<br />
+        <span class="value">R</span> — Sıfırla<br />
+        <span class="value">H</span> — Paneli Gizle (kayıt modu)
+      </div>
+    </div>
+  </div>
+
+  <!-- Title Overlay -->
+  <div class="title-overlay">
+    <h1 id="title-text"></h1>
+    <p id="subtitle-text"></p>
+  </div>
+
+  <!-- App -->
+  <script type="module" src="js/app.js?v=358"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Bağımlılıklar
+node_modules/
+
+# Derlenmiş / Yüksek Boyutlu Çıktılar
+dist/
+
+# Gemini Araç Klasörleri
+.agent_memory/
+.agents/
+scratch_requests.txt
